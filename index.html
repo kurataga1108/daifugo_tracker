@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="大富豪">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#0b132b" id="themeColorMeta">
+  <title>大富豪 場ステート</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cpath d='M48 96 L40 50 L70 74 L90 38 L110 74 L140 50 L132 96 Z' fill='%23fde047'/%3E%3Crect x='48' y='103' width='84' height='10' rx='5' fill='%23fde047'/%3E%3Ctext x='48' y='151' text-anchor='middle' font-size='34' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3E3%3C/text%3E%3Ctext x='132' y='151' text-anchor='middle' font-size='34' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3E2%3C/text%3E%3Cpath d='M72 131 H108 M101 125 L108 131 L101 137 M108 147 H72 M79 141 L72 147 L79 153' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="appleTouchIcon" sizes="180x180" href="">
+  <link rel="manifest" id="manifestLink" href="">
+
+  <style>
+    :root {
+      --bg-top: #0b132b;
+      --bg-bottom: #182b57;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-border: rgba(255, 255, 255, 0.16);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --accent: #38bdf8;
+      --btn-top: #2563eb;
+      --btn-bottom: #1d4ed8;
+      --btn-shadow: #1e3a8a;
+      --btn-glow: rgba(56, 189, 248, 0.35);
+      --banner-bg: rgba(15, 23, 42, 0.52);
+      --banner-text: #bae6fd;
+      --banner-border: rgba(56, 189, 248, 0.28);
+      --pill-on: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    body[data-mode="revolution"] {
+      --bg-top: #2b070c;
+      --bg-bottom: #64101c;
+      --accent: #fb7185;
+      --btn-top: #ef4444;
+      --btn-bottom: #b91c1c;
+      --btn-shadow: #7f1d1d;
+      --btn-glow: rgba(248, 113, 113, 0.48);
+      --banner-bg: rgba(127, 29, 29, 0.45);
+      --banner-text: #fecdd3;
+      --banner-border: rgba(251, 113, 133, 0.45);
+    }
+
+    body[data-mode="eleven"] {
+      --bg-top: #1e1038;
+      --bg-bottom: #441c7a;
+      --accent: #c084fc;
+      --btn-top: #9333ea;
+      --btn-bottom: #6d28d9;
+      --btn-shadow: #4c1d95;
+      --btn-glow: rgba(192, 132, 252, 0.45);
+      --banner-bg: rgba(88, 28, 135, 0.45);
+      --banner-text: #f3e8ff;
+      --banner-border: rgba(192, 132, 252, 0.45);
+    }
+
+    body[data-mode="cancel"] {
+      --bg-top: #0b2526;
+      --bg-bottom: #134e4a;
+      --accent: #fcd34d;
+      --btn-top: #0d9488;
+      --btn-bottom: #0f766e;
+      --btn-shadow: #115e59;
+      --btn-glow: rgba(252, 211, 77, 0.35);
+      --banner-bg: rgba(180, 83, 9, 0.38);
+      --banner-text: #fef3c7;
+      --banner-border: rgba(251, 191, 36, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.4dvh, 14px);
+      padding:
+        max(10px, env(safe-area-inset-top))
+        max(10px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
+      max-width: 680px;
+      margin: 0 auto;
+      transition: background 0.35s ease;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* 対面表示（180度反転） */
+    .opponent-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--surface-border);
+      transform: rotate(180deg);
+      flex-shrink: 0;
+    }
+
+    body.face-to-face .opponent-bar {
+      display: flex;
+    }
+
+    .opp-left {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .opp-status {
+      font-size: clamp(16px, 4.4vw, 22px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .opp-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .opp-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .opp-rank {
+      font-size: clamp(11px, 3vw, 13px);
+      font-weight: 800;
+      color: var(--text-sub);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .opp-shibari {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f59e0b;
+      color: #1c1917;
+      white-space: nowrap;
+    }
+
+    .opp-shibari[hidden] {
+      display: none;
+    }
+
+    /* 上部ツールバー */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .app-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      padding-left: 2px;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: nowrap;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pill-btn.active {
+      color: #ecfdf5;
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(52, 211, 153, 0.6);
+    }
+
+    .pill-btn.pending {
+      color: #fef3c7;
+      background: rgba(245, 158, 11, 0.2);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .pill-btn.unsupported {
+      opacity: 0.5;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .pill-btn.active .pill-dot {
+      opacity: 1;
+      box-shadow: 0 0 6px #34d399;
+    }
+
+    /* 状態バナー */
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 12px;
+      background: var(--banner-bg);
+      border: 1px solid var(--banner-border);
+      color: var(--banner-text);
+      font-size: clamp(12px, 3.2vw, 14px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-align: center;
+      flex-shrink: 0;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+
+    body[data-mode="cancel"] .status-banner {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(180, 83, 9, 0.36),
+        rgba(180, 83, 9, 0.36) 10px,
+        rgba(245, 158, 11, 0.24) 10px,
+        rgba(245, 158, 11, 0.24) 20px
+      );
+    }
+
+    /* 中央巨大ボタン */
+    .main-stage {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 155px;
+      padding: 6px 0;
+    }
+
+    .main-btn-wrap {
+      position: relative;
+      width: min(82vw, 330px);
+      height: clamp(152px, 31dvh, 275px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 40px;
+      border: 4px solid var(--accent);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .btn-ring.animate {
+      animation: ringPulse 0.55s ease-out forwards;
+    }
+
+    @keyframes ringPulse {
+      0% {
+        opacity: 0.78;
+        transform: scale(0.96);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.16);
+      }
+    }
+
+    .main-btn {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 40px;
+      background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bottom) 100%);
+      box-shadow:
+        0 10px 0 var(--btn-shadow),
+        0 20px 44px var(--btn-glow),
+        inset 0 2px 0 rgba(255, 255, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.28s ease;
+    }
+
+    .main-btn:active,
+    .main-btn.pressed {
+      transform: translateY(7px);
+      box-shadow:
+        0 3px 0 var(--btn-shadow),
+        0 8px 20px var(--btn-glow),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .main-hint-top {
+      font-size: clamp(11px, 3vw, 13px);
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.08em;
+    }
+
+    .main-label {
+      font-size: clamp(46px, 14vw, 72px);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.06em;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+    }
+
+    .main-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.28);
+      color: #fde68a;
+      letter-spacing: 0.03em;
+    }
+
+    .main-badge[hidden] {
+      display: none;
+    }
+
+    .main-hint-bottom {
+      font-size: clamp(12px, 3.2vw, 14px);
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.88);
+      padding-top: 2px;
+    }
+
+    /* カード強さ順バー */
+    .strength-card {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 8px 8px 10px;
+      flex-shrink: 0;
+    }
+
+    .strength-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      padding: 0 2px;
+    }
+
+    .strength-dir {
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .rank-track {
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .rank-tile {
+      flex: 1 1 0;
+      min-width: 0;
+      height: clamp(32px, 5dvh, 42px);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(10.5px, 2.8vw, 14px);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .rank-tile.is-three {
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+    }
+
+    .rank-tile.is-two {
+      background: rgba(251, 113, 133, 0.24);
+      color: #fecdd3;
+    }
+
+    .rank-tile.is-jack {
+      background: #9333ea;
+      color: #faf5ff;
+      box-shadow: 0 0 0 1px rgba(216, 180, 254, 0.8), 0 0 10px rgba(192, 132, 252, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .rank-divider {
+      width: 1px;
+      margin: 2px 3px;
+      background: rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .rank-tile.is-joker {
+      flex: 0 0 auto;
+      padding: 0 6px;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #1c1917;
+      font-size: clamp(10px, 2.7vw, 12px);
+      font-weight: 900;
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.3);
+    }
+
+    /* サブ操作エリア */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: clamp(48px, 6.8dvh, 58px);
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      transition: background 0.2s, border-color 0.2s, transform 0.08s;
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    .toggle-name {
+      font-size: clamp(14px, 3.8vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .toggle-state {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-sub);
+    }
+
+    .toggle-btn.is-eleven-on {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.55), rgba(109, 40, 217, 0.65));
+      border-color: rgba(216, 180, 254, 0.85);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    }
+
+    .toggle-btn.is-eleven-on .toggle-state {
+      background: #f3e8ff;
+      color: #581c87;
+    }
+
+    .toggle-btn.is-shibari-on {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.55), rgba(217, 119, 6, 0.65));
+      border-color: rgba(253, 224, 71, 0.85);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.32);
+    }
+
+    .toggle-btn.is-shibari-on .toggle-state {
+      background: #fef3c7;
+      color: #78350f;
+    }
+
+    .util-btn {
+      min-height: clamp(42px, 5.8dvh, 48px);
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: clamp(13px, 3.4vw, 15px);
+      font-weight: 800;
+      color: var(--text-main);
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.08s;
+    }
+
+    .util-btn:active {
+      transform: scale(0.97);
+    }
+
+    .util-btn.clear-ready {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
+    .util-btn.armed {
+      background: rgba(239, 68, 68, 0.35);
+      border-color: rgba(252, 165, 165, 0.85);
+      color: #fee2e2;
+    }
+
+    /* PC向けショートカット案内 */
+    .kbd-hint {
+      display: none;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .kbd-hint {
+        display: block;
+      }
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body data-mode="normal">
+  <!-- 対面表示（180度反転） -->
+  <section class="opponent-bar" id="opponentBar" aria-label="対面側ステータス">
+    <div class="opp-left">
+      <span class="opp-status" id="oppStatus">通常</span>
+      <span class="opp-sub" id="oppSub"></span>
+    </div>
+    <div class="opp-right">
+      <span class="opp-shibari" id="oppShibari" hidden>しばり</span>
+      <span class="opp-rank" id="oppRank">弱 3 → 2 | JK 強</span>
+    </div>
+  </section>
+
+  <!-- 上部ツールバー -->
+  <header class="toolbar">
+    <div class="app-title">大富豪</div>
+    <div class="tool-group">
+      <button class="pill-btn" id="wakeBtn" type="button" aria-pressed="false">
+        <span class="pill-dot"></span>
+        <span id="wakeLabel">常時点灯</span>
+      </button>
+      <button class="pill-btn" id="soundBtn" type="button" aria-pressed="true">
+        <span id="soundLabel">音 ON</span>
+      </button>
+      <button class="pill-btn" id="faceBtn" type="button" aria-pressed="false">
+        対面表示
+      </button>
+    </div>
+  </header>
+
+  <!-- 状態バナー -->
+  <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+    <span id="statusText">通常ルール（3が最弱 → 2が最強）</span>
+  </div>
+
+  <!-- 中央巨大ボタン -->
+  <main class="main-stage">
+    <div class="main-btn-wrap">
+      <div class="btn-ring" id="mainRipple" aria-hidden="true"></div>
+      <button class="main-btn" id="mainBtn" type="button">
+        <span class="main-hint-top" id="mainHintTop">現在の状態</span>
+        <span class="main-label" id="mainLabel">通常</span>
+        <span class="main-badge" id="mainBadge" hidden></span>
+        <span class="main-hint-bottom" id="mainHintBottom">タップで革命</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- カード強さ順バー -->
+  <section class="strength-card" aria-label="カードの強さ順">
+    <div class="strength-head">
+      <span>弱</span>
+      <span class="strength-dir" id="dirLabel">通常順 ──→</span>
+      <span>強</span>
+    </div>
+    <div class="rank-track" id="rankTrack"></div>
+  </section>
+
+  <!-- サブ操作 -->
+  <section class="controls" aria-label="ルール操作">
+    <div class="ctrl-row">
+      <button class="toggle-btn" id="elevenBtn" type="button" aria-pressed="false">
+        <span class="toggle-name">11バック</span>
+        <span class="toggle-state" id="elevenState">OFF</span>
+      </button>
+      <button class="toggle-btn" id="shibariBtn" type="button" aria-pressed="false">
+        <span class="toggle-name">しばり</span>
+        <span class="toggle-state" id="shibariState">OFF</span>
+      </button>
+    </div>
+    <div class="ctrl-row">
+      <button class="util-btn" id="clearBtn" type="button">場を流す</button>
+      <button class="util-btn" id="resetBtn" type="button">リセット</button>
+    </div>
+  </section>
+
+  <div class="kbd-hint">Space: 革命切替 / 1: 11バック / S: しばり / C: 場を流す</div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'daifugo_state_v1';
+      const BASE_RANKS = ['3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A', '2'];
+      const THEME_COLORS = {
+        normal: '#0b132b',
+        revolution: '#2b070c',
+        eleven: '#1e1038',
+        cancel: '#0b2526'
+      };
+
+      const defaultState = {
+        revolution: false,
+        elevenBack: false,
+        shibari: false,
+        faceToFace: false,
+        sound: true,
+        wakeLockDesired: true
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const parsed = JSON.parse(raw);
+          return {
+            revolution: Boolean(parsed.revolution),
+            elevenBack: Boolean(parsed.elevenBack),
+            shibari: Boolean(parsed.shibari),
+            faceToFace: Boolean(parsed.faceToFace),
+            sound: parsed.sound !== undefined ? Boolean(parsed.sound) : true,
+            wakeLockDesired: parsed.wakeLockDesired !== undefined ? Boolean(parsed.wakeLockDesired) : true
+          };
+        } catch (_) {
+          return { ...defaultState };
+        }
+      }
+
+      const state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      // DOM要素
+      const els = {
+        themeColorMeta: document.getElementById('themeColorMeta'),
+        appleTouchIcon: document.getElementById('appleTouchIcon'),
+        manifestLink: document.getElementById('manifestLink'),
+        oppStatus: document.getElementById('oppStatus'),
+        oppSub: document.getElementById('oppSub'),
+        oppRank: document.getElementById('oppRank'),
+        oppShibari: document.getElementById('oppShibari'),
+        wakeBtn: document.getElementById('wakeBtn'),
+        wakeLabel: document.getElementById('wakeLabel'),
+        soundBtn: document.getElementById('soundBtn'),
+        soundLabel: document.getElementById('soundLabel'),
+        faceBtn: document.getElementById('faceBtn'),
+        statusText: document.getElementById('statusText'),
+        mainBtn: document.getElementById('mainBtn'),
+        mainRipple: document.getElementById('mainRipple'),
+        mainHintTop: document.getElementById('mainHintTop'),
+        mainLabel: document.getElementById('mainLabel'),
+        mainBadge: document.getElementById('mainBadge'),
+        mainHintBottom: document.getElementById('mainHintBottom'),
+        dirLabel: document.getElementById('dirLabel'),
+        rankTrack: document.getElementById('rankTrack'),
+        elevenBtn: document.getElementById('elevenBtn'),
+        elevenState: document.getElementById('elevenState'),
+        shibariBtn: document.getElementById('shibariBtn'),
+        shibariState: document.getElementById('shibariState'),
+        clearBtn: document.getElementById('clearBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        toast: document.getElementById('toast')
+      };
+
+      // アプリアイコン & Web App Manifest を単体HTML内で生成
+      function drawIconDataUrl(size) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return null;
+
+          // iOSの自動角丸マスクで四隅が黒くならないよう全面塗り
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, '#1d4ed8');
+          grad.addColorStop(0.5, '#312e81');
+          grad.addColorStop(1, '#dc2626');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, size, size);
+
+          // 柔らかな光彩
+          const glow = ctx.createRadialGradient(size * 0.3, size * 0.25, size * 0.05, size * 0.3, size * 0.25, size * 0.65);
+          glow.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+          glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, size, size);
+
+          // 王冠
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath();
+          ctx.moveTo(size * 0.27, size * 0.48);
+          ctx.lineTo(size * 0.22, size * 0.24);
+          ctx.lineTo(size * 0.39, size * 0.36);
+          ctx.lineTo(size * 0.50, size * 0.18);
+          ctx.lineTo(size * 0.61, size * 0.36);
+          ctx.lineTo(size * 0.78, size * 0.24);
+          ctx.lineTo(size * 0.73, size * 0.48);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillRect(size * 0.27, size * 0.51, size * 0.46, size * 0.05);
+
+          // ラベル
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `900 ${Math.round(size * 0.19)}px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif`;
+          ctx.fillText('大富豪', size * 0.5, size * 0.72);
+
+          ctx.fillStyle = 'rgba(253, 224, 71, 0.96)';
+          ctx.font = `800 ${Math.round(size * 0.10)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillText('3 ⇄ 2', size * 0.5, size * 0.87);
+
+          return canvas.toDataURL('image/png');
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function setupWebAppAssets() {
+        const icon180 = drawIconDataUrl(180);
+        const icon512 = drawIconDataUrl(512);
+        if (icon180 && els.appleTouchIcon) {
+          els.appleTouchIcon.href = icon180;
+        }
+        if (els.manifestLink && typeof Blob === 'function' && window.URL && URL.createObjectURL) {
+          try {
+            const manifest = {
+              name: '大富豪 場ステート',
+              short_name: '大富豪',
+              start_url: location.origin && location.origin !== 'null'
+                ? location.href.split(/[?#]/)[0]
+                : './',
+              display: 'standalone',
+              orientation: 'any',
+              background_color: '#0b132b',
+              theme_color: '#0b132b',
+              icons: icon512
+                ? [{ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+                : []
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            els.manifestLink.href = URL.createObjectURL(blob);
+          } catch (_) {}
+        }
+      }
+
+      // 効果音（Web Audio API）
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (!state.sound) return null;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playTone(ctx, freq, duration, type = 'triangle', delay = 0, endFreq = null, volume = 0.14) {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playSound(kind) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          switch (kind) {
+            case 'revOn':
+              playTone(ctx, 320, 0.28, 'sawtooth', 0, 140, 0.09);
+              playTone(ctx, 220, 0.34, 'triangle', 0.06, 110, 0.14);
+              playTone(ctx, 440, 0.22, 'triangle', 0.12, 293, 0.09);
+              break;
+            case 'revOff':
+              playTone(ctx, 392, 0.15, 'triangle', 0, 523, 0.12);
+              playTone(ctx, 523, 0.22, 'sine', 0.09, 659, 0.12);
+              break;
+            case 'elevenOn':
+              playTone(ctx, 523, 0.12, 'triangle', 0, 698, 0.12);
+              playTone(ctx, 698, 0.14, 'triangle', 0.08, 880, 0.1);
+              break;
+            case 'cancel':
+              playTone(ctx, 440, 0.16, 'sine', 0, 440, 0.11);
+              playTone(ctx, 554, 0.18, 'sine', 0.08, 392, 0.11);
+              break;
+            case 'shibariOn':
+              playTone(ctx, 740, 0.09, 'square', 0, 520, 0.06);
+              playTone(ctx, 920, 0.11, 'triangle', 0.05, 740, 0.09);
+              break;
+            case 'softOff':
+              playTone(ctx, 380, 0.11, 'sine', 0, 290, 0.09);
+              break;
+            case 'clear':
+              playTone(ctx, 640, 0.18, 'sine', 0, 260, 0.1);
+              break;
+            case 'reset':
+              playTone(ctx, 523, 0.09, 'sine', 0, 523, 0.09);
+              playTone(ctx, 392, 0.14, 'sine', 0.08, 349, 0.09);
+              break;
+          }
+        } catch (_) {}
+      }
+
+      function vibrate(ms = 20) {
+        if (navigator.vibrate) {
+          try { navigator.vibrate(ms); } catch (_) {}
+        }
+      }
+
+      // トースト
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('show');
+        }, 1800);
+      }
+
+      // Wake Lock（自動スリープ防止）
+      let wakeLock = null;
+      const wakeSupported = Boolean('wakeLock' in navigator && navigator.wakeLock && typeof navigator.wakeLock.request === 'function');
+
+      function updateWakeUI() {
+        els.wakeBtn.classList.remove('active', 'pending', 'unsupported');
+        if (!wakeSupported) {
+          els.wakeBtn.classList.add('unsupported');
+          els.wakeBtn.setAttribute('aria-pressed', 'false');
+          els.wakeLabel.textContent = '常時非対応';
+          return;
+        }
+        if (wakeLock) {
+          els.wakeBtn.classList.add('active');
+          els.wakeBtn.setAttribute('aria-pressed', 'true');
+          els.wakeLabel.textContent = '常時点灯 ON';
+        } else if (state.wakeLockDesired) {
+          els.wakeBtn.classList.add('pending');
+          els.wakeBtn.setAttribute('aria-pressed', 'true');
+          els.wakeLabel.textContent = '常時 待機';
+        } else {
+          els.wakeBtn.setAttribute('aria-pressed', 'false');
+          els.wakeLabel.textContent = '常時点灯 OFF';
+        }
+      }
+
+      async function requestWakeLock(notifyFailure = false) {
+        if (!wakeSupported || !state.wakeLockDesired || document.visibilityState !== 'visible') {
+          updateWakeUI();
+          return false;
+        }
+        if (wakeLock) {
+          updateWakeUI();
+          return true;
+        }
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          wakeLock.addEventListener('release', () => {
+            wakeLock = null;
+            updateWakeUI();
+          });
+          updateWakeUI();
+          return true;
+        } catch (_) {
+          wakeLock = null;
+          updateWakeUI();
+          if (notifyFailure) {
+            showToast('常時点灯を有効にできませんでした（低電力モード等を確認）');
+          }
+          return false;
+        }
+      }
+
+      async function releaseWakeLock() {
+        if (wakeLock) {
+          try { await wakeLock.release(); } catch (_) {}
+          wakeLock = null;
+        }
+        updateWakeUI();
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && state.wakeLockDesired) {
+          requestWakeLock(false);
+        }
+      });
+
+      // リセット2タップ確認
+      let resetArmed = false;
+      let resetTimer = null;
+      function disarmReset() {
+        resetArmed = false;
+        clearTimeout(resetTimer);
+        els.resetBtn.classList.remove('armed');
+        els.resetBtn.textContent = 'リセット';
+      }
+
+      // モード計算
+      function getMode() {
+        if (state.revolution && state.elevenBack) return 'cancel';
+        if (state.revolution) return 'revolution';
+        if (state.elevenBack) return 'eleven';
+        return 'normal';
+      }
+
+      function triggerRipple() {
+        els.mainRipple.classList.remove('animate');
+        void els.mainRipple.offsetWidth;
+        els.mainRipple.classList.add('animate');
+      }
+
+      function renderRanks(isReversed) {
+        const ordered = isReversed ? [...BASE_RANKS].reverse() : [...BASE_RANKS];
+        const frag = document.createDocumentFragment();
+        ordered.forEach((rank) => {
+          const tile = document.createElement('div');
+          tile.className = 'rank-tile';
+          if (rank === '3') tile.classList.add('is-three');
+          if (rank === '2') tile.classList.add('is-two');
+          if (rank === 'J' && state.elevenBack) tile.classList.add('is-jack');
+          tile.textContent = rank;
+          frag.appendChild(tile);
+        });
+        const div = document.createElement('div');
+        div.className = 'rank-divider';
+        frag.appendChild(div);
+
+        const jk = document.createElement('div');
+        jk.className = 'rank-tile is-joker';
+        jk.textContent = 'JK';
+        frag.appendChild(jk);
+
+        els.rankTrack.innerHTML = '';
+        els.rankTrack.appendChild(frag);
+      }
+
+      function render() {
+        const mode = getMode();
+        const isReversed = state.revolution !== state.elevenBack;
+        document.body.dataset.mode = mode;
+        document.body.classList.toggle('face-to-face', state.faceToFace);
+        els.themeColorMeta.setAttribute('content', THEME_COLORS[mode]);
+
+        // 中央ボタン & バナー & 対面表示
+        const shibariSuffix = state.shibari ? ' ／ しばり中' : '';
+        if (mode === 'normal') {
+          els.mainHintTop.textContent = '現在の状態';
+          els.mainLabel.textContent = '通常';
+          els.mainBadge.hidden = true;
+          els.mainHintBottom.textContent = 'タップで革命';
+          els.statusText.textContent = `通常ルール（3が最弱 → 2が最強）${shibariSuffix}`;
+          els.dirLabel.textContent = '通常順 ──→';
+          els.oppStatus.textContent = '通常';
+          els.oppSub.textContent = '';
+          els.oppRank.textContent = '弱 3 → 2 | JK 強';
+        } else if (mode === 'revolution') {
+          els.mainHintTop.textContent = '現在の状態';
+          els.mainLabel.textContent = '革命';
+          els.mainBadge.hidden = true;
+          els.mainHintBottom.textContent = 'タップで通常へ';
+          els.statusText.textContent = `革命発動中！（2が最弱 → 3が最強）${shibariSuffix}`;
+          els.dirLabel.textContent = '逆転中 2 → 3';
+          els.oppStatus.textContent = '革命';
+          els.oppSub.textContent = '';
+          els.oppRank.textContent = '弱 2 → 3 | JK 強';
+        } else if (mode === 'eleven') {
+          els.mainHintTop.textContent = '一時反転中';
+          els.mainLabel.textContent = '11バック';
+          els.mainBadge.hidden = false;
+          els.mainBadge.textContent = '実質：逆転順';
+          els.mainHintBottom.textContent = 'タップで革命もON';
+          els.statusText.textContent = `11バック発動中（実質：2→3）${shibariSuffix}`;
+          els.dirLabel.textContent = '一時逆転 2 → 3';
+          els.oppStatus.textContent = '11バック';
+          els.oppSub.textContent = '逆転';
+          els.oppRank.textContent = '弱 2 → 3 | JK 強';
+        } else {
+          els.mainHintTop.textContent = '革命 ＋ 11バック';
+          els.mainLabel.textContent = '打消し中';
+          els.mainBadge.hidden = false;
+          els.mainBadge.textContent = '実質：通常順';
+          els.mainHintBottom.textContent = 'タップで革命を解除';
+          els.statusText.textContent = `打消し中！（革命継続・強さは通常順）${shibariSuffix}`;
+          els.dirLabel.textContent = '打消し中 3 → 2';
+          els.oppStatus.textContent = '打消し中';
+          els.oppSub.textContent = '革命継続';
+          els.oppRank.textContent = '弱 3 → 2 | JK 強';
+        }
+
+        els.oppShibari.hidden = !state.shibari;
+
+        // 強さ順バー
+        renderRanks(isReversed);
+
+        // サブボタン
+        els.elevenBtn.classList.toggle('is-eleven-on', state.elevenBack);
+        els.elevenBtn.setAttribute('aria-pressed', String(state.elevenBack));
+        els.elevenState.textContent = state.elevenBack ? 'ON' : 'OFF';
+
+        els.shibariBtn.classList.toggle('is-shibari-on', state.shibari);
+        els.shibariBtn.setAttribute('aria-pressed', String(state.shibari));
+        els.shibariState.textContent = state.shibari ? 'ON' : 'OFF';
+
+        els.clearBtn.classList.toggle('clear-ready', state.elevenBack || state.shibari);
+
+        // ツールバー
+        els.soundBtn.classList.toggle('active', state.sound);
+        els.soundBtn.setAttribute('aria-pressed', String(state.sound));
+        els.soundLabel.textContent = state.sound ? '音 ON' : '音 OFF';
+
+        els.faceBtn.classList.toggle('active', state.faceToFace);
+        els.faceBtn.setAttribute('aria-pressed', String(state.faceToFace));
+
+        updateWakeUI();
+      }
+
+      // 操作ハンドラ
+      function ensureWakeOnGesture() {
+        if (state.wakeLockDesired && !wakeLock && wakeSupported) {
+          requestWakeLock(false);
+        }
+      }
+
+      function toggleRevolution() {
+        disarmReset();
+        ensureWakeOnGesture();
+        state.revolution = !state.revolution;
+        saveState();
+        render();
+        triggerRipple();
+        vibrate(state.revolution ? 35 : 20);
+        const mode = getMode();
+        if (mode === 'cancel') playSound('cancel');
+        else if (mode === 'revolution') playSound('revOn');
+        else if (mode === 'eleven') playSound('elevenOn');
+        else playSound('revOff');
+      }
+
+      function toggleElevenBack() {
+        disarmReset();
+        ensureWakeOnGesture();
+        state.elevenBack = !state.elevenBack;
+        saveState();
+        render();
+        vibrate(20);
+        const mode = getMode();
+        if (mode === 'cancel') playSound('cancel');
+        else if (mode === 'eleven') playSound('elevenOn');
+        else if (mode === 'revolution') playSound('revOn');
+        else playSound('softOff');
+      }
+
+      function toggleShibari() {
+        disarmReset();
+        ensureWakeOnGesture();
+        state.shibari = !state.shibari;
+        saveState();
+        render();
+        vibrate(20);
+        playSound(state.shibari ? 'shibariOn' : 'softOff');
+      }
+
+      function clearField() {
+        disarmReset();
+        ensureWakeOnGesture();
+        const hadTemp = state.elevenBack || state.shibari;
+        state.elevenBack = false;
+        state.shibari = false;
+        saveState();
+        render();
+        vibrate(18);
+        playSound('clear');
+        showToast(hadTemp ? '場を流しました（11バック・しばり解除）' : '場を流しました');
+      }
+
+      function handleReset() {
+        ensureWakeOnGesture();
+        if (!resetArmed) {
+          resetArmed = true;
+          els.resetBtn.classList.add('armed');
+          els.resetBtn.textContent = 'もう一度タップ';
+          resetTimer = setTimeout(disarmReset, 3000);
+          return;
+        }
+        disarmReset();
+        state.revolution = false;
+        state.elevenBack = false;
+        state.shibari = false;
+        saveState();
+        render();
+        vibrate(25);
+        playSound('reset');
+        showToast('初期状態にリセットしました');
+      }
+
+      // イベント登録
+      els.mainBtn.addEventListener('click', toggleRevolution);
+      els.elevenBtn.addEventListener('click', toggleElevenBack);
+      els.shibariBtn.addEventListener('click', toggleShibari);
+      els.clearBtn.addEventListener('click', clearField);
+      els.resetBtn.addEventListener('click', handleReset);
+
+      els.wakeBtn.addEventListener('click', async () => {
+        if (!wakeSupported) {
+          showToast('この環境は常時点灯（Wake Lock）に非対応です');
+          return;
+        }
+        if (state.wakeLockDesired && wakeLock) {
+          state.wakeLockDesired = false;
+          saveState();
+          await releaseWakeLock();
+          showToast('常時点灯をOFFにしました');
+        } else {
+          state.wakeLockDesired = true;
+          saveState();
+          const ok = await requestWakeLock(true);
+          if (ok) showToast('常時点灯をONにしました');
+        }
+      });
+
+      els.soundBtn.addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        render();
+        if (state.sound) playSound('revOff');
+      });
+
+      els.faceBtn.addEventListener('click', () => {
+        state.faceToFace = !state.faceToFace;
+        saveState();
+        render();
+      });
+
+      // PCキーボードショートカット
+      document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          els.mainBtn.classList.add('pressed');
+          setTimeout(() => els.mainBtn.classList.remove('pressed'), 120);
+          toggleRevolution();
+        } else if (e.key === '1') {
+          toggleElevenBack();
+        } else if (e.key === 's' || e.key === 'S') {
+          toggleShibari();
+        } else if (e.key === 'c' || e.key === 'C') {
+          clearField();
+        }
+      });
+
+      // 初期化
+      setupWebAppAssets();
+      render();
+      if (state.wakeLockDesired) {
+        requestWakeLock(false);
+      }
+    })();
+  </script>
+</body>
+</html>
